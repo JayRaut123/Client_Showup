@@ -36,7 +36,10 @@ export function formatINR(amount) {
   return `₹${Number(amount).toLocaleString("en-IN")}`;
 }
 
-export const FALLBACK_FOOD_IMAGE = "/assets/noodles.jpg";
+const ASSET_BASE =
+  (typeof import.meta !== "undefined" && import.meta.env?.BASE_URL) || "/";
+
+export const FALLBACK_FOOD_IMAGE = `${ASSET_BASE}assets/noodles.jpg`;
 
 export const menuData = [
   {
@@ -47,8 +50,8 @@ export const menuData = [
     sectionLabel: "CHOOSE YOUR NOODLES",
     videoUrl: "", // Paste MP4 URL here when ready, e.g. "/videos/noodles.mp4" or "https://..."
     videoDurationLabel: "0:12",
-    poster: "/assets/noodles.jpg",
-    thumbnail: "/assets/noodles.jpg",
+    poster: `${ASSET_BASE}assets/noodles.jpg`,
+    thumbnail: `${ASSET_BASE}assets/noodles.jpg`,
     defaultItemId: "paneer-noodles",
     items: [
       {
@@ -56,7 +59,7 @@ export const menuData = [
         name: "Paneer Noodles",
         description: "Wok-tossed noodles with crisp seared paneer, scallions & sesame.",
         price: 180,
-        image: "/assets/noodles.jpg",
+        image: `${ASSET_BASE}assets/noodles.jpg`,
         servingSize: "Per serving (340 g)",
         nutrition: {
           calories: 420,
@@ -73,7 +76,7 @@ export const menuData = [
         name: "Schezwan Noodles",
         description: "Fiery house-roasted red chilli paste with crunchy bell peppers.",
         price: 160,
-        image: "/assets/noodles.jpg",
+        image: `${ASSET_BASE}assets/noodles.jpg`,
         servingSize: "Per serving (320 g)",
         nutrition: {
           calories: 390,
@@ -90,7 +93,7 @@ export const menuData = [
         name: "Veg Hakka Noodles",
         description: "Classic smoky street-style noodles with julienned garden greens.",
         price: 150,
-        image: "/assets/noodles.jpg",
+        image: `${ASSET_BASE}assets/noodles.jpg`,
         servingSize: "Per serving (310 g)",
         nutrition: {
           calories: 355,
@@ -107,7 +110,7 @@ export const menuData = [
         name: "Chilli Garlic Noodles",
         description: "Fragrant burnt garlic, crushed red chillies & spring onions.",
         price: 170,
-        image: "/assets/noodles.jpg",
+        image: `${ASSET_BASE}assets/noodles.jpg`,
         servingSize: "Per serving (315 g)",
         nutrition: {
           calories: 375,
@@ -124,7 +127,7 @@ export const menuData = [
         name: "Manchurian Noodles",
         description: "Silky noodles paired with crisp veggie dumplings in savoury glaze.",
         price: 190,
-        image: "/assets/noodles.jpg",
+        image: `${ASSET_BASE}assets/noodles.jpg`,
         servingSize: "Per serving (360 g)",
         nutrition: {
           calories: 465,
@@ -141,7 +144,7 @@ export const menuData = [
         name: "Singapore Noodles",
         description: "Curried vermicelli tossed with sweet peppers & spiced crunch.",
         price: 200,
-        image: "/assets/noodles.jpg",
+        image: `${ASSET_BASE}assets/noodles.jpg`,
         servingSize: "Per serving (330 g)",
         nutrition: {
           calories: 405,
@@ -163,8 +166,8 @@ export const menuData = [
     sectionLabel: "CHOOSE YOUR PIZZA",
     videoUrl: "", // Paste MP4 URL here when ready
     videoDurationLabel: "0:14",
-    poster: "/assets/pizza.jpg",
-    thumbnail: "/assets/pizza.jpg",
+    poster: `${ASSET_BASE}assets/pizza.jpg`,
+    thumbnail: `${ASSET_BASE}assets/pizza.jpg`,
     defaultItemId: "margherita-pizza",
     items: [
       {
@@ -172,7 +175,7 @@ export const menuData = [
         name: "Margherita Pizza",
         description: "Crushed San Marzano tomatoes, fresh mozzarella & sweet basil.",
         price: 199,
-        image: "/assets/pizza.jpg",
+        image: `${ASSET_BASE}assets/pizza.jpg`,
         servingSize: "Per serving (280 g)",
         nutrition: {
           calories: 540,
@@ -189,7 +192,7 @@ export const menuData = [
         name: "Farmhouse Pizza",
         description: "Charred bell peppers, roasted mushrooms, sweet corn & red onion.",
         price: 299,
-        image: "/assets/pizza.jpg",
+        image: `${ASSET_BASE}assets/pizza.jpg`,
         servingSize: "Per serving (320 g)",
         nutrition: {
           calories: 610,
@@ -206,7 +209,7 @@ export const menuData = [
         name: "Paneer Tikka Pizza",
         description: "Tandoor-spiced cottage cheese, pickled onions & mint crema.",
         price: 279,
-        image: "/assets/pizza.jpg",
+        image: `${ASSET_BASE}assets/pizza.jpg`,
         servingSize: "Per serving (330 g)",
         nutrition: {
           calories: 660,
@@ -223,7 +226,7 @@ export const menuData = [
         name: "Schezwan Pizza",
         description: "Smoky Schezwan glaze, crisp peppers, scallions & melted cheddar.",
         price: 249,
-        image: "/assets/pizza.jpg",
+        image: `${ASSET_BASE}assets/pizza.jpg`,
         servingSize: "Per serving (310 g)",
         nutrition: {
           calories: 625,
@@ -245,8 +248,8 @@ export const menuData = [
     sectionLabel: "CHOOSE YOUR PASTA",
     videoUrl: "", // Paste MP4 URL here when ready
     videoDurationLabel: "0:12",
-    poster: "/assets/pasta.jpg",
-    thumbnail: "/assets/pasta.jpg",
+    poster: `${ASSET_BASE}assets/pasta.jpg`,
+    thumbnail: `${ASSET_BASE}assets/pasta.jpg`,
     defaultItemId: "alfredo-pasta",
     items: [
       {
@@ -254,7 +257,7 @@ export const menuData = [
         name: "Alfredo Pasta",
         description: "Creamy aged parmesan, roasted garlic butter & cracked pepper.",
         price: 229,
-        image: "/assets/pasta.jpg",
+        image: `${ASSET_BASE}assets/pasta.jpg`,
         servingSize: "Per serving (310 g)",
         nutrition: {
           calories: 580,
@@ -271,7 +274,7 @@ export const menuData = [
         name: "Arrabbiata Pasta",
         description: "Slow-simmered plum tomatoes, garlic confit & Calabrian chilli.",
         price: 199,
-        image: "/assets/pasta.jpg",
+        image: `${ASSET_BASE}assets/pasta.jpg`,
         servingSize: "Per serving (300 g)",
         nutrition: {
           calories: 430,
@@ -288,7 +291,7 @@ export const menuData = [
         name: "Pink Sauce Pasta",
         description: "Velvety tomato reduction swirled with cream & fresh oregano.",
         price: 249,
-        image: "/assets/pasta.jpg",
+        image: `${ASSET_BASE}assets/pasta.jpg`,
         servingSize: "Per serving (310 g)",
         nutrition: {
           calories: 510,
@@ -305,7 +308,7 @@ export const menuData = [
         name: "Pesto Pasta",
         description: "Stone-ground sweet basil, toasted pine nuts & olive oil.",
         price: 269,
-        image: "/assets/pasta.jpg",
+        image: `${ASSET_BASE}assets/pasta.jpg`,
         servingSize: "Per serving (295 g)",
         nutrition: {
           calories: 545,
@@ -327,8 +330,8 @@ export const menuData = [
     sectionLabel: "CHOOSE YOUR BURGER",
     videoUrl: "", // Paste MP4 URL here when ready
     videoDurationLabel: "0:11",
-    poster: "/assets/burgers.jpg",
-    thumbnail: "/assets/burgers.jpg",
+    poster: `${ASSET_BASE}assets/burgers.jpg`,
+    thumbnail: `${ASSET_BASE}assets/burgers.jpg`,
     defaultItemId: "cheese-burger",
     items: [
       {
@@ -336,7 +339,7 @@ export const menuData = [
         name: "Classic Veg Burger",
         description: "Herb-crusted garden patty, crisp lettuce, tomato & mustard.",
         price: 129,
-        image: "/assets/burgers.jpg",
+        image: `${ASSET_BASE}assets/burgers.jpg`,
         servingSize: "Per serving (220 g)",
         nutrition: {
           calories: 395,
@@ -353,7 +356,7 @@ export const menuData = [
         name: "Cheese Burger",
         description: "Double melted aged cheddar, caramelized onions & house pickles.",
         price: 159,
-        image: "/assets/burgers.jpg",
+        image: `${ASSET_BASE}assets/burgers.jpg`,
         servingSize: "Per serving (240 g)",
         nutrition: {
           calories: 470,
@@ -370,7 +373,7 @@ export const menuData = [
         name: "Paneer Burger",
         description: "Crispy spiced paneer slab, smoky chipotle crema & crunchy slaw.",
         price: 179,
-        image: "/assets/burgers.jpg",
+        image: `${ASSET_BASE}assets/burgers.jpg`,
         servingSize: "Per serving (255 g)",
         nutrition: {
           calories: 520,
@@ -387,7 +390,7 @@ export const menuData = [
         name: "Crispy Veg Burger",
         description: "Golden panko-fried patty, crunchy iceberg & roasted garlic aioli.",
         price: 149,
-        image: "/assets/burgers.jpg",
+        image: `${ASSET_BASE}assets/burgers.jpg`,
         servingSize: "Per serving (235 g)",
         nutrition: {
           calories: 445,
@@ -409,8 +412,8 @@ export const menuData = [
     sectionLabel: "CHOOSE YOUR DESSERT",
     videoUrl: "", // Paste MP4 URL here when ready
     videoDurationLabel: "0:10",
-    poster: "/assets/desserts.jpg",
-    thumbnail: "/assets/desserts.jpg",
+    poster: `${ASSET_BASE}assets/desserts.jpg`,
+    thumbnail: `${ASSET_BASE}assets/desserts.jpg`,
     defaultItemId: "tiramisu",
     items: [
       {
@@ -418,7 +421,7 @@ export const menuData = [
         name: "Tiramisu",
         description: "Espresso-soaked savoiardi layered with mascarpone & dark cocoa.",
         price: 199,
-        image: "/assets/desserts.jpg",
+        image: `${ASSET_BASE}assets/desserts.jpg`,
         servingSize: "Per serving (150 g)",
         nutrition: {
           calories: 340,
@@ -435,7 +438,7 @@ export const menuData = [
         name: "Chocolate Brownie",
         description: "Dense 70% dark chocolate fudge square with crackly glazed top.",
         price: 149,
-        image: "/assets/desserts.jpg",
+        image: `${ASSET_BASE}assets/desserts.jpg`,
         servingSize: "Per serving (130 g)",
         nutrition: {
           calories: 380,
@@ -452,7 +455,7 @@ export const menuData = [
         name: "Cheesecake",
         description: "Velvety baked cream cheese resting on a buttery biscuit crumb.",
         price: 219,
-        image: "/assets/desserts.jpg",
+        image: `${ASSET_BASE}assets/desserts.jpg`,
         servingSize: "Per serving (155 g)",
         nutrition: {
           calories: 410,
@@ -469,7 +472,7 @@ export const menuData = [
         name: "Sizzling Brownie",
         description: "Warm fudge brownie with vanilla bean cream & hot chocolate pour.",
         price: 229,
-        image: "/assets/desserts.jpg",
+        image: `${ASSET_BASE}assets/desserts.jpg`,
         servingSize: "Per serving (210 g)",
         nutrition: {
           calories: 515,

@@ -5,7 +5,10 @@
  * or update `PAGE_TURN_SOUND` below to your new audio file path/URL.
  */
 
-export const PAGE_TURN_SOUND = "/assets/sounds/page-turn.mp3";
+const ASSET_BASE =
+  (typeof import.meta !== "undefined" && import.meta.env?.BASE_URL) || "/";
+
+export const PAGE_TURN_SOUND = `${ASSET_BASE}assets/sounds/page-turn.mp3`;
 
 const SOUND_VOLUME = 0.28;
 const MIN_RETRIGGER_MS = 260;

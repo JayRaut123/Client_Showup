@@ -82,7 +82,7 @@ img {
   content: "";
   position: absolute;
   inset: -24px;
-  background-image: url("/assets/images/restaurant-ambient-greenery-bg.webp");
+  background-image: url("../assets/restaurant-ambient-greenery-bg.webp");
   background-size: cover;
   background-position: 20% 26%;
   background-repeat: no-repeat;

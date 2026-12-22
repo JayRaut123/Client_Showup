@@ -18,7 +18,8 @@ Your production product is a **three-part QR system** operating completely outsi
    - Opens a full-screen **"Show to Staff" Order Sheet**: **item name + quantity in large font, NO prices, plus a 4-digit session code** and explicit copy: *"Show this to the cashier. Pay at counter as usual."*
    - Saves a `sessionId` in `localStorage` + `POST /api/session` so you know which real dine-in dishes the guest selected.
 3. **Feature 3 — Item-Level Review Engine (`/api/rating` & `/api/feedback`)**
-   - When the same device re-scans or re-opens `/menu/[cafe-slug]` after eating, it recognizes `sessionId` and prompts: **"How was your meal?"** with 5-star ratings per ordered dish.
+   - **No QR re-scan required**: The full-screen **Show to Staff** Order Sheet includes a **`Rate the items`** button (*"Rate after your meal"*) right below the ordered items and 4-digit code.
+   - **Wake-up reminder**: If a guest locks their phone and unlocks/returns to the open tab after eating (`visibilitychange` / `pageshow` ≥ 15–20 min after `orderedAt` in `localStorage`), an automatic **"How was your meal?"** pop-up prompts 5-star ratings per ordered dish *(also works on QR re-scan)*.
    - **Equal Funnel (Never Gate by Score)**: Every guest (5★ or 2★) sees both options:
      - **Share Private Feedback** → submits private message / routes to cafe's WhatsApp (`whatsapp_number`).
      - **Leave a Google Review** → one-tap deep link via the cafe's `google_place_id` (`https://search.google.com/local/writereview?placeid=<PLACE_ID>`).
@@ -77,7 +78,7 @@ Use this exact schema in **Neon Postgres** (compatible with Drizzle ORM or raw p
 | :--- | :--- | :--- | :--- |
 | `/api/menu/[slug]` | `GET` | Public | Returns cafe info, categories, available items, tags, bestsellers (`Cache-Control` short edge cache) |
 | `/api/session` | `POST` | Public | Creates or updates a guest's Order Sheet session (`items_json`), returns `sessionId` + `shortCode` |
-| `/api/session/[id]` | `GET` | Public | Restores guest's ordered items on return scan to trigger `"How was your meal?"` |
+| `/api/session/[id]` | `GET` | Public | Restores guest's ordered items on tab wake-up or re-scan for `"How was your meal?"` |
 | `/api/rating` | `POST` | Public | Saves per-item 5-star ratings onto `sessions.ratings_json` (rate-limited + 1 submission per `sessionId`) |
 | `/api/feedback` | `POST` | Public | Saves private guest feedback and formats a one-tap WhatsApp pre-filled link / alert |
 | `/api/admin/[slug]/login` | `POST` | Public | Verifies cafe password hash → sets `HttpOnly` cookie |
@@ -104,9 +105,9 @@ Your current prototype (`React 19` + `Vite 8` deployed at `jayraut123.github.io/
      - **No item prices** on the staff-facing sheet (per §3.2)
      - Prominent **4-digit code** (from `POST /api/session`)
      - Clear banner: *"Show this to the cashier. Pay at counter as usual."*
-4. **Add Return-Scan Item-Level Review Modal**
-   - On page load, check `localStorage` for `sessionId` (created >15–20 mins ago, or triggered via a `"Rate your meal"` pill / return QR scan).
-   - Prompt `"How was your meal?"` with 5-star tap selectors per dish from `items_json`, followed by the **two equal buttons** (Private Feedback → WhatsApp + One-tap Google Review via `google_place_id`).
+4. **Add On-Sheet & Wake-Up Item-Level Review Flow**
+   - Place **`Rate the items`** (*"Rate after your meal"*) directly on the **Show to Staff** Order Sheet, and listen to `visibilitychange` / `pageshow` + `orderedAt` in `localStorage` so unlocking the open tab ≥ 15–20 min later pops up `"How was your meal?"` automatically (no QR re-scan or push permissions needed).
+   - Render 5-star tap selectors per dish from `items_json`, followed by the **two equal buttons** (Private Feedback → WhatsApp + One-tap Google Review via `google_place_id`).
 5. **Decouple Table Booking (`Book a Table`)**
    - Keep your existing `Book a Table` UI component ready behind a per-cafe feature flag (`cafe.booking_enabled`).
    - Hide/disable it for *The Third Spot* pilot (keeping the bottom bar focused on **Menu**, **Order Sheet**, and **Rate Meal**), and turn it on seamlessly once your friend finishes the `POST /api/reservations` backend.

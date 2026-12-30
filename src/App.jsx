@@ -94,9 +94,7 @@ function mergeSelections(categories, prevSelections = {}) {
     const prevId = prevSelections[category.id];
     const stillExists =
       prevId && category.items.some((item) => item.id === prevId);
-    acc[category.id] = stillExists
-      ? prevId
-      : category.defaultItemId || category.items[0]?.id;
+    acc[category.id] = stillExists ? prevId : null;
     return acc;
   }, {});
 }
@@ -255,16 +253,14 @@ export default function App() {
   const activeSelectedItem = useMemo(() => {
     if (!activeCategory) return null;
     const selectedId = selectedItemsByCategory[activeCategory.id];
-    return (
-      activeCategory.items.find((item) => item.id === selectedId) ||
-      activeCategory.items[0]
-    );
+    if (!selectedId) return null;
+    return activeCategory.items.find((item) => item.id === selectedId) || null;
   }, [activeCategory, selectedItemsByCategory]);
 
   const handleSelectItem = useCallback((categoryId, itemId) => {
     setSelectedItemsByCategory((prev) => ({
       ...prev,
-      [categoryId]: itemId,
+      [categoryId]: prev[categoryId] === itemId ? null : itemId,
     }));
   }, []);
 

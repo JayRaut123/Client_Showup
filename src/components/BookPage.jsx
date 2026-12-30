@@ -14,9 +14,9 @@ export default function BookPage({
   showNutrition = true,
   isActive,
 }) {
-  const selectedItem =
-    category.items.find((item) => item.id === selectedItemId) ||
-    category.items[0];
+  const selectedItem = selectedItemId
+    ? category.items.find((item) => item.id === selectedItemId) || null
+    : null;
 
   return (
     <article className="book-page-content" aria-label={`${category.name} page`}>

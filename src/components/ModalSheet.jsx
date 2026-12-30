@@ -110,7 +110,7 @@ export default function ModalSheet({
                       type="button"
                       className="menu-index-open"
                       onClick={() => {
-                        onJumpToDish(idx, cat.defaultItemId);
+                        onJumpToDish(idx);
                         onClose();
                       }}
                     >
@@ -347,7 +347,7 @@ export default function ModalSheet({
                           type="button"
                           className="pill-choice is-active"
                           onClick={() => {
-                            onJumpToDish(idx, cat.defaultItemId);
+                            onJumpToDish(idx);
                             onClose();
                           }}
                         >

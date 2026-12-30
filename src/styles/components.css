@@ -873,14 +873,9 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 12px 12px 10px;
+  padding: 6px 12px 10px;
   pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(28, 12, 5, 0.52) 48%,
-    rgba(28, 12, 5, 0.72) 100%
-  );
+  background: transparent;
 }
 
 .cta-rays {
@@ -893,7 +888,7 @@
 @media (min-width: 430px) {
   .order-cta-wrap {
     gap: 10px;
-    padding: 12px 16px 10px;
+    padding: 6px 16px 10px;
   }
 
   .cta-rays {
@@ -919,7 +914,7 @@
   min-height: 46px;
   padding: 10px 15px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 198, 158, 0.52);
+  border: 1px solid rgba(255, 198, 158, 0.58);
   background: var(--cta-gradient);
   color: #fffaf3;
   display: inline-flex;
@@ -928,8 +923,9 @@
   gap: 8px;
   cursor: pointer;
   box-shadow:
-    0 12px 26px rgba(10, 3, 1, 0.56),
-    inset 0 1px 0 rgba(255, 224, 196, 0.35);
+    0 8px 18px rgba(41, 18, 10, 0.26),
+    0 2px 6px rgba(188, 40, 18, 0.22),
+    inset 0 1px 0 rgba(255, 224, 196, 0.42);
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, filter 160ms ease;
 }
 

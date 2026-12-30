@@ -1,10 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { CloseIcon, CheckIcon } from "./Icons";
+import TurnstileWidget from "./TurnstileWidget";
 import {
   submitItemRatings,
   submitPrivateFeedback,
   trackAnalyticsEvent,
 } from "../services/api";
+
+const TURNSTILE_SITE_KEY = (
+  import.meta.env.VITE_TURNSTILE_SITE_KEY || ""
+).trim();
 
 export default function ReviewModal({
   isOpen,
@@ -24,12 +29,17 @@ export default function ReviewModal({
   const [submittingFeedback, setSubmittingFeedback] = useState(false);
   const [feedbackResult, setFeedbackResult] = useState(null);
   const [feedbackError, setFeedbackError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileFailed, setTurnstileFailed] = useState(false);
+  const [turnstileResetCount, setTurnstileResetCount] = useState(0);
 
   useEffect(() => {
     if (!isOpen) return;
     setRatingsSaved(Boolean(session?.rated));
     setRatingError("");
     setFeedbackError("");
+    setTurnstileFailed(false);
+    setTurnstileResetCount((c) => c + 1);
   }, [isOpen, session]);
 
   useEffect(() => {
@@ -53,6 +63,10 @@ export default function ReviewModal({
       setRatingError("Tap stars on at least one dish to submit.");
       return;
     }
+    if (TURNSTILE_SITE_KEY && !turnstileToken && !turnstileFailed) {
+      setRatingError("Please complete the human verification check below.");
+      return;
+    }
     setSubmittingRatings(true);
     setRatingError("");
 
@@ -61,6 +75,7 @@ export default function ReviewModal({
         cafeSlug: cafe.slug,
         sessionId: session.sessionId,
         ratings: selectedEntries,
+        turnstileToken: turnstileToken || undefined,
       });
     } catch (err) {
       // Allow local confirmation when running static demo without backend,
@@ -68,12 +83,14 @@ export default function ReviewModal({
       if (err.status && err.status !== 404 && err.status !== 500) {
         setRatingError(err.message);
         setSubmittingRatings(false);
+        setTurnstileResetCount((c) => c + 1);
         return;
       }
     }
 
     setRatingsSaved(true);
     setSubmittingRatings(false);
+    setTurnstileResetCount((c) => c + 1);
     onMarkedRated?.(selectedEntries);
   };
 
@@ -81,6 +98,10 @@ export default function ReviewModal({
     event.preventDefault();
     if (feedbackText.trim().length < 3) {
       setFeedbackError("Please write a short note before sending.");
+      return;
+    }
+    if (TURNSTILE_SITE_KEY && !turnstileToken && !turnstileFailed) {
+      setFeedbackError("Please complete the human verification check below.");
       return;
     }
     setSubmittingFeedback(true);
@@ -92,9 +113,17 @@ export default function ReviewModal({
         sessionId: session.sessionId,
         guestName: guestName.trim() || undefined,
         message: feedbackText.trim(),
+        turnstileToken: turnstileToken || undefined,
       });
       setFeedbackResult(res);
-    } catch {
+      setTurnstileResetCount((c) => c + 1);
+    } catch (err) {
+      if (err.status && err.status !== 404 && err.status !== 500) {
+        setFeedbackError(err.message || "Submission rejected");
+        setSubmittingFeedback(false);
+        setTurnstileResetCount((c) => c + 1);
+        return;
+      }
       const cleanWa = (cafe.whatsappNumber || "").replace(/\D/g, "");
       setFeedbackResult({
         ok: true,
@@ -309,6 +338,13 @@ export default function ReviewModal({
                 )}
               </form>
             )}
+
+            <TurnstileWidget
+              siteKey={TURNSTILE_SITE_KEY}
+              onTokenChange={setTurnstileToken}
+              onLoadError={setTurnstileFailed}
+              resetSignal={turnstileResetCount}
+            />
           </div>
         </div>
       </div>

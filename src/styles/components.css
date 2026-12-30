@@ -1817,6 +1817,13 @@
   color: #a11e0d;
 }
 
+.turnstile-slot {
+  margin-top: 6px;
+  display: flex;
+  justify-content: center;
+  min-height: 0;
+}
+
 /* Admin Dashboard */
 .admin-shell {
   position: relative;

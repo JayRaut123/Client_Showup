@@ -124,7 +124,7 @@ img {
   min-height: 100dvh;
   margin: 0 auto;
   padding: max(10px, env(safe-area-inset-top, 10px)) 8px
-    calc(84px + env(safe-area-inset-bottom, 0px));
+    calc(150px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: 8px;

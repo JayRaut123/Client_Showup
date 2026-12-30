@@ -1,7 +1,21 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AccentRays, CartIcon, ChevronRightIcon } from "./Icons";
 
 export default function OrderButton({ selectedItem, onOrder }) {
+  const [isUpdating, setIsUpdating] = useState(false);
+  const prevIdRef = useRef(selectedItem?.id);
+
+  useEffect(() => {
+    if (!selectedItem?.id || prevIdRef.current === selectedItem.id) {
+      prevIdRef.current = selectedItem?.id;
+      return undefined;
+    }
+    prevIdRef.current = selectedItem.id;
+    setIsUpdating(true);
+    const t = setTimeout(() => setIsUpdating(false), 220);
+    return () => clearTimeout(t);
+  }, [selectedItem?.id]);
+
   if (!selectedItem) return null;
 
   return (
@@ -9,7 +23,7 @@ export default function OrderButton({ selectedItem, onOrder }) {
       <AccentRays side="left" />
       <button
         type="button"
-        className="order-cta-btn"
+        className={`order-cta-btn ${isUpdating ? "is-updating" : ""}`}
         onClick={() => onOrder(selectedItem)}
         aria-label={`Add ${selectedItem.name} to tray`}
       >

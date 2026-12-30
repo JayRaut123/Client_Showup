@@ -22,6 +22,36 @@ import AdminDashboard from "./components/AdminDashboard";
 const SOUND_STORAGE_KEY = "one4all_page_sound";
 const REVIEW_REMINDER_DELAY_MS = 15 * 60 * 1000;
 const REVIEW_REMINDER_MAX_AGE_MS = 3 * 60 * 60 * 1000;
+const VISIT_TRACK_TTL_MS = 30 * 60 * 1000;
+
+function trackCustomerVisitOnce(cafeSlug, tableLabel) {
+  if (typeof window === "undefined") return;
+  const key = `one4all_visit_${cafeSlug}_${tableLabel || "direct"}`;
+  try {
+    const raw = window.sessionStorage.getItem(key);
+    const lastTrackedAt = raw ? Number(raw) : 0;
+    if (lastTrackedAt && Date.now() - lastTrackedAt < VISIT_TRACK_TTL_MS) {
+      return;
+    }
+    window.sessionStorage.setItem(key, String(Date.now()));
+  } catch {
+    // Proceed cleanly even if sessionStorage is restricted
+  }
+
+  trackAnalyticsEvent({
+    cafeSlug,
+    eventType: "menu_view",
+    tableLabel,
+  });
+
+  if (tableLabel) {
+    trackAnalyticsEvent({
+      cafeSlug,
+      eventType: "menu_scan",
+      tableLabel,
+    });
+  }
+}
 
 function getSessionStorageKey(slug) {
   return `one4all_session_${slug}`;
@@ -105,7 +135,6 @@ export default function App() {
   const activeChefSpecialId = cafeMeta.chefSpecialId || randomChefSpecialId;
 
   const toastTimerRef = useRef(null);
-  const trackedSlugRef = useRef(null);
 
   useEffect(() => {
     initClientMonitoring(() => route.cafeSlug);
@@ -145,13 +174,8 @@ export default function App() {
     setActiveSession(readStoredSession(route.cafeSlug));
     syncCafeMenu(route.cafeSlug);
 
-    if (trackedSlugRef.current !== route.cafeSlug) {
-      trackedSlugRef.current = route.cafeSlug;
-      trackAnalyticsEvent({
-        cafeSlug: route.cafeSlug,
-        eventType: route.tableLabel ? "menu_scan" : "menu_view",
-        tableLabel: route.tableLabel,
-      });
+    if (!route.isPreview) {
+      trackCustomerVisitOnce(route.cafeSlug, route.tableLabel);
     }
 
     const handleSyncOnReturn = () => {
@@ -165,7 +189,7 @@ export default function App() {
       window.removeEventListener("focus", handleSyncOnReturn);
       document.removeEventListener("visibilitychange", handleSyncOnReturn);
     };
-  }, [route.view, route.cafeSlug, route.tableLabel, syncCafeMenu]);
+  }, [route.view, route.cafeSlug, route.tableLabel, route.isPreview, syncCafeMenu]);
 
   // Wake-up reminder only when returning to an already-open tab after eating
   // (15 min – 3 hr window, once per unrated Order Sheet session — never on fresh open)

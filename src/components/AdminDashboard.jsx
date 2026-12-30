@@ -336,7 +336,7 @@ export default function AdminDashboard({ cafeSlug }) {
             <button
               type="button"
               className="menu-index-open"
-              onClick={() => navigateToPath(`/menu/${cafeSlug}`)}
+              onClick={() => navigateToPath(`/menu/${cafeSlug}?preview=admin`)}
             >
               View Public Menu
             </button>
